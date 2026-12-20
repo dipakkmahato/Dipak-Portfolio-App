@@ -69,33 +69,49 @@ export const addSkill = async (req, res) => {
   }
 };
 
+
 export const deleteSkill = async (req, res) => {
   try {
     const userId = req.userId;
     const skillId = req.params.skillId;
+
     const user = await UserModel.findById(userId);
-    if(!user) {
-        return res 
-        .status(400)
-        .json({ success: false, message: "User not found!"});
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found!"
+      });
     }
 
-    const skill = await skillModel.findByIdAndDelete({
-        _id: skillId,
+    const skill = await skillModel.findOneAndDelete({
+      _id: skillId,
+      userId: userId
     });
 
     if (!skill) {
-        return res
-        .status(404)
-        .json({success: true, message: " skill deleted!"});
+      return res.status(404).json({
+        success: false,
+        message: "Skill not found!"
+      });
     }
+
+    return res.status(200).json({
+      success: true,
+      message: "Skill deleted successfully!",
+      skillId: skill._id
+    });
+
   } catch (error) {
-    console.log(error, "error in delete skill");
-    return res
-      .status(500)
-      .json({ success: false, message: "Internal Server Error!" });
+    console.log(error, "Error in deleteSkill");
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error!"
+    });
   }
 };
+
 
 export const getSkillsByAdmin = async (req, res) => {
   try {

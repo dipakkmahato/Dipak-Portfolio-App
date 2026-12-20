@@ -5,7 +5,8 @@
     initialState: {
         userData: null,
         token: localStorage.getItem("token") || null,
-        loading: false
+        loading: false,
+        skills: [],
     },
     reducers: {
         setUserData: (state, action) => {
@@ -22,9 +23,17 @@
             state.token = null;
             state.loading = false;
         },
+        setSkills: (state, action) => {
+            state.skills = action.payload;
+        },
+        removeSkill: (state, action) => {
+         state.skills = state.skills.filter(
+        (skill) => skill._id !== action.payload
+  );
+},
     },
  });
 
  export default userSlice.reducer;
 
- export const {setUserData, setToken, setLoading, logout } = userSlice.actions;
+ export const {setUserData, setToken, setLoading, logout, setSkills, removeSkill } = userSlice.actions;

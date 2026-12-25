@@ -7,7 +7,7 @@ import {
   FiBriefcase,
   FiFolderPlus,
   FiCode,
-  FiAward,
+  FiBookOpen,
   FiChevronLeft,
   FiChevronRight,
   FiMenu,
@@ -46,10 +46,10 @@ const navItems = [
     icon: FiCode,
   },
   {
-    label: 'Certifications',
-    to: '/admin/certifications',
+    label: 'Education',
+    to: '/admin/Education',
     end: false,
-    icon: FiAward,
+    icon: FiBookOpen,
   },
 ];
 

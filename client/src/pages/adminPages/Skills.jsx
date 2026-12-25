@@ -377,8 +377,7 @@ import {
 import useFetchSkills from "../../../hooks/useFetchSkills.jsx";
 import { removeSkill } from "../../redux/slices/userSlice.js";
 
-const fallbackSkillImage =
-  "https://th.bing.com/th?id=OIF.N94ii5Ftp6G9%2fPEVpDu%2f6Q&r=0&rs=1&pid=ImgDetMain&o=7&rm=3";
+const fallbackSkillImage = "/images/default-skill.png";
 
 const Skills = () => {
   const dispatch = useDispatch();
@@ -790,7 +789,7 @@ const Skills = () => {
 
                       <div
                         style={{ width: `${level}%` }}
-                        className="h-full rounded-lg bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300"
+                        className="h-full rounded-lg `bg-gradient-to-r` from-indigo-500 to-sky-400 transition-all duration-300"
                       />
 
                     </div>

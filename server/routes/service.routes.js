@@ -9,7 +9,7 @@ import {
 
 const serviceRouter = express.Router();
 
-serviceRouter.get("/get-admin-service", isAuth, getAdminServices);
+serviceRouter.get("/get-admin-services", isAuth, getAdminServices);
 serviceRouter.post("/add", isAuth, upload.single("serviceImage"), addService);
 serviceRouter.delete("/delete/:serviceId", isAuth, deleteService);
 

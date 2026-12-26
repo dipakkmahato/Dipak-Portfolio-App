@@ -12,6 +12,7 @@ import {
   FiChevronRight,
   FiMenu,
   FiX,
+  FiSettings,
 } from 'react-icons/fi';
 
 const navItems = [
@@ -50,6 +51,12 @@ const navItems = [
     to: '/admin/Education',
     end: false,
     icon: FiBookOpen,
+  },
+  {
+    label: 'Services',
+    to: '/admin/service',
+    end: false,
+    icon: FiSettings,
   },
 ];
 

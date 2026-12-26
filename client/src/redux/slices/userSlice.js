@@ -10,6 +10,7 @@ const userSlice = createSlice({
     projects: [],
     experiences: [],
     educations: [],
+    services: [],
   },
   reducers: {
     setUserData: (state, action) => {
@@ -43,6 +44,9 @@ const userSlice = createSlice({
     setEducations: (state, action) => {
       state.educations = action.payload;
     },
+    setServices: (state, action) => {
+      state.services = action.payload;
+    }
   },
 });
 
@@ -58,4 +62,5 @@ export const {
   setProjects,
   setExperiences,
   setEducations,
+  setServices,
 } = userSlice.actions;

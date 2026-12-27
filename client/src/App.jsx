@@ -10,6 +10,7 @@ import Projects from './pages/adminPages/Projects'
 import Experience from './pages/adminPages/Experience'
 import Education from './pages/adminPages/Education'
 import Service from './pages/adminPages/Service'
+import Reviews from './pages/adminPages/Reviews'
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Route path='skills' element={<Skills />} />
         <Route path='education' element={<Education />} />
         <Route path='service' element={<Service />} />
+        <Route path='reviews' element={<Reviews />} />
         </Route>
 
         {/** Separate Routes */}

@@ -13,6 +13,7 @@ import {
   FiMenu,
   FiX,
   FiSettings,
+  FiMessageSquare,
 } from 'react-icons/fi';
 
 const navItems = [
@@ -57,6 +58,12 @@ const navItems = [
     to: '/admin/service',
     end: false,
     icon: FiSettings,
+  },
+  {
+    label: 'Reviews',
+    to: '/admin/reviews',
+    end: false,
+    icon: FiMessageSquare,
   },
 ];
 

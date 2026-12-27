@@ -12,6 +12,7 @@ import projectRouter from "./routes/project.routes.js";
 import experienceRouter from "./routes/experience.routes.js";
 import educationRouter from "./routes/education.routes.js";
 import serviceRouter from "./routes/service.routes.js";
+import reviewRouter from "./routes/review.routes.js";
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -37,6 +38,7 @@ app.use("/api/project" , projectRouter);
 app.use("/api/experience", experienceRouter);
 app.use("/api/education", educationRouter);
 app.use("/api/service", serviceRouter);
+app.use("/api/review", reviewRouter);
 
 if (process.env.NODE_ENV === "development") {
 app.listen(port, () => {

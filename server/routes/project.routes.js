@@ -6,6 +6,6 @@ const projectRouter = express.Router();
 
 projectRouter.post("/add" , isAuth , upload.single("projectImage") , addProject);
 projectRouter.delete("/delete/:projectId" , isAuth , deleteProject);
-projectRouter.get("/get-admin-projects" , isAuth , GetAdminProject);
+projectRouter.get("/get-admin-projects/:userId" , GetAdminProject);
 
 export default projectRouter;

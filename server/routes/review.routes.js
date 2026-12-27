@@ -6,8 +6,8 @@ const reviewRouter = express.Router()
 
 
 
-reviewRouter.post("/add" , upload.single('image') , addReview);
+reviewRouter.post("/add/:userId" , upload.single('image') , addReview);
 reviewRouter.delete("/delete/:reviewId", isAuth , deleteReview);
-reviewRouter.get("/get", getAllReviews);
+reviewRouter.get("/get/:userId", getAllReviews);
 
 export default reviewRouter;

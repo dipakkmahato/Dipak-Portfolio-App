@@ -11,7 +11,9 @@ import Experience from './pages/adminPages/Experience'
 import Education from './pages/adminPages/Education'
 import Service from './pages/adminPages/Service'
 import Reviews from './pages/adminPages/Reviews'
-
+import PortfolioHome from './pages/clientPages/PortfolioHome'
+import ProjectsClient from "./pages/clientPages/Projects";
+import ServicesClient from "./pages/clientPages/Services";
 const App = () => {
   return (
     <>
@@ -31,6 +33,9 @@ const App = () => {
         {/** Separate Routes */}
         <Route path="/admin/login" element={<Login />} />
         <Route path="/admin/register" element={<Register />} />
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="/projects" element={<ProjectsClient />} />
+        <Route path="/services" element={<ServicesClient />} />
       </Routes> 
     </>
   );

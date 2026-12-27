@@ -3,19 +3,19 @@ import axios from "axios"
 import { useDispatch } from "react-redux"
 import { setSkills } from '../src/redux/slices/userSlice.js';
 const useFetchSkills = () => {
-     const token = localStorage.getItem("token");
+     //const token = localStorage.getItem("token");
      const serverUrl = import.meta.env.VITE_SERVER_URL;
      const dispatch = useDispatch();
-     
+     const userId = import.meta.env.VITE_USER_ID;
      const fetchSkills = useCallback(async ()=> {
         try {
             const response = await axios.get(
-                `${serverUrl}/api/skill/get-skills-admin`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                },
+                `${serverUrl}/api/skill/get-skills-admin/${userId}`,
+                // {
+                //     headers: {
+                //         Authorization: `Bearer ${token}`,
+                //     },
+                // },
             );
             if (response?.data?.success) {
                 //dispatch(setSkills(response?.data?.skills));
@@ -25,7 +25,7 @@ const useFetchSkills = () => {
         } catch (error) {
             console.log(error, "error in useFetchSkills");
         }
-     }, [serverUrl, token, dispatch]);
+     }, [serverUrl, dispatch]);
      return fetchSkills;
 };
 

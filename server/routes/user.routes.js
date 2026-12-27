@@ -4,6 +4,6 @@ import isAuth from '../middleware/isAuth.js'
 import upload from '../middleware/multer.js';
 const userRouter = express.Router()
 
-userRouter.get('/current-user' ,isAuth, getCurrentUser);
+userRouter.get('/current-user/:userId', getCurrentUser);
 userRouter.put("/update-profile", isAuth , upload.single("profilePic"), updateProfile);
 export default userRouter

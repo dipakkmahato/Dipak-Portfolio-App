@@ -100,7 +100,7 @@ import uploadOnCloudinary from "../utils/uploadOnCloudinary.js";
 // Get Current User
 export const getCurrentUser = async (req, res) => {
   try {
-    const userId = req.userId;
+    const userId = req.params.userId;
 
     const user = await UserModel.findById(userId).select("-password");
 

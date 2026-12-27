@@ -21,15 +21,18 @@ const initialFormState = {
 const Reviews = () => {
   const fetchReviews = useFetchReviews();
   const { reviews } = useSelector((state) => state.user);
-
-  const [formData, setFormData] = useState(initialFormState);
+  const userId = import.meta.env.VITE_USER_ID;
+   const [formData, setFormData] = useState({
+    name: "",
+    content: "",
+   });
+  const token = localStorage.getItem("token");
+  const serverUrl = import.meta.env.VITE_SERVER_URL;
   const [image, setImage] = useState(null);
   const [previewImage, setPreviewImage] = useState("");
   const [loading, setLoading] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
-
-  const token = localStorage.getItem("token");
-  const serverUrl = import.meta.env.VITE_SERVER_URL;
+  
 
   // Clean up blob URLs to prevent memory leaks
   useEffect(() => {
@@ -88,12 +91,15 @@ const Reviews = () => {
         data.append("image", image);
       }
 
-      const response = await axios.post(`${serverUrl}/api/review/add`, data, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "multipart/form-data",
-        },
-      });
+     const response = await axios.post(
+  `${serverUrl}/api/review/add/${userId}`,
+  data,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
       if (response?.data?.success) {
         toast.success(response?.data?.message || "Review added successfully");
@@ -104,12 +110,17 @@ const Reviews = () => {
       } else {
         toast.error(response?.data?.message || "Failed to add review");
       }
-    } catch (error) {
-      console.error(error);
-      toast.error(error?.response?.data?.message || "Something went wrong");
-    } finally {
-      setLoading(false);
-    }
+    }  catch (error) {
+  console.log("Status:", error.response?.status);
+  console.log("Backend response:", error.response?.data);
+  console.log("Error:", error.message);
+
+  toast.error(
+    error.response?.data?.message || "Failed to add review"
+  );
+} finally {
+  setLoading(false);
+}
   };
 
   const deleteReview = async (reviewId) => {

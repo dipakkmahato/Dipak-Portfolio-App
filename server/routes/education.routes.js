@@ -11,6 +11,6 @@ const educationRouter = express.Router();
 
 educationRouter.post("/add", isAuth, addEducation);
 educationRouter.delete("/delete/:educationId", isAuth, deleteEducation);
-educationRouter.get("/get-admin-educations", isAuth, GetAdminEducation);
+educationRouter.get("/get-admin-educations/:userId", GetAdminEducation);
 
 export default educationRouter;

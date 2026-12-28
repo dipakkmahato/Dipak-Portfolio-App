@@ -1,10 +1,127 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-indigo-300: var(--accent-300);
+  --color-indigo-400: var(--accent-400);
+  --color-indigo-500: var(--accent-500);
+  --color-indigo-600: var(--accent-600);
+
+  /* Surface mapping — ab bg-slate-950 / bg-slate-900 / bg-slate-800 sab live change honge */
+  --color-slate-950: var(--surface-bg);
+  --color-slate-900: var(--surface-card);
+  --color-slate-800: var(--surface-elevated);
+}
+
+:root,
+[data-surface="slate"] {
+  --surface-bg: #020617;        /* slate-950 */
+  --surface-card: #0f172a;      /* slate-900 */
+  --surface-elevated: #1e293b;  /* slate-800 */
+  --surface-border: #1e293b;
+  --surface-text: #f8fafc;
+  --surface-muted: #94a3b8;
+}
+
+[data-surface="obsidian"] {
+  --surface-bg: #09090b;        /* zinc-950 */
+  --surface-card: #18181b;      /* zinc-900 */
+  --surface-elevated: #27272a;  /* zinc-800 */
+  --surface-border: #27272a;
+  --surface-text: #fafafa;
+  --surface-muted: #a1a1aa;
+}
+
+[data-surface="midnight"] {
+  --surface-bg: #0b132b;
+  --surface-card: #132043;
+  --surface-elevated: #1c2541;
+  --surface-border: #2c3e66;
+  --surface-text: #f8fafc;
+  --surface-muted: #94a3b8;
+}
+
+[data-surface="espresso"] {
+  --surface-bg: #241612;
+  --surface-card: #33201a;
+  --surface-elevated: #462c24;
+  --surface-border: #5c3b30;
+  --surface-text: #faf5f2;
+  --surface-muted: #c7b2a8;
+}
+
+/* ...upar aapke saare [data-surface="..."] blocks... */
+
+[data-surface="light"] {
+  --surface-bg: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #e2e8f0;
+  --surface-border: #cbd5e1;
+  --surface-text: #0f172a;
+  --surface-muted: #475569;
+}
+
+/* 👇 Yahan add karein */
+[data-surface="light"] .text-white {
+  color: #0f172a;
+}
+
+/* (Optional) Agar light theme mein slate-200/300/400 text bhi halka lage toh ye bhi add kar dein */
+[data-surface="light"] .text-slate-200,
+[data-surface="light"] .text-slate-300 {
+  color: #334155;
+}
+
+[data-surface="light"] .text-slate-400 {
+  color: #475569;
+}
+
 @layer base {
   body {
-    background-color: #020617; /* Tailwind slate-950 */
-    color: #f8fafc;            /* Tailwind slate-50 */
+    background-color: var(--surface-bg);
+    color: var(--surface-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+:root,
+[data-accent="indigo"] {
+  --accent-300: #a5b4fc;
+  --accent-400: #818cf8;
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-ring: rgba(99, 102, 241, 0.35);
+}
+
+[data-accent="emerald"] {
+  --accent-300: #6ee7b7;
+  --accent-400: #34d399;
+  --accent-500: #10b981;
+  --accent-600: #059669;
+  --accent-ring: rgba(16, 185, 129, 0.35);
+}
+
+[data-accent="rose"] {
+  --accent-300: #fda4af;
+  --accent-400: #fb7185;
+  --accent-500: #f43f5e;
+  --accent-600: #e11d48;
+  --accent-ring: rgba(244, 63, 94, 0.35);
+}
+
+[data-accent="amber"] {
+  --accent-300: #fcd34d;
+  --accent-400: #fbbf24;
+  --accent-500: #f59e0b;
+  --accent-600: #d97706;
+  --accent-ring: rgba(245, 158, 11, 0.35);
+}
+
+[data-accent="cyan"] {
+  --accent-300: #67e8f9;
+  --accent-400: #22d3ee;
+  --accent-500: #06b6d4;
+  --accent-600: #0891b2;
+  --accent-ring: rgba(6, 182, 212, 0.35);
+}
+

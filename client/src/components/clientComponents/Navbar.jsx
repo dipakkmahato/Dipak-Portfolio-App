@@ -3,6 +3,7 @@ import { Link } from "react-scroll";
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "motion/react";
 import { FiMenu, FiX } from "react-icons/fi";
+import ThemeColorPicker from "./ThemeColorPicker";
 
 const Navbar = () => {
   const { userData } = useSelector((state) => state.user || {});
@@ -78,7 +79,7 @@ const Navbar = () => {
       duration={500}
       spy={true}
       offset={-90}
-      activeClass="text-indigo-400 font-semibold"
+      activeClass="text-(--accent-400) font-semibold"
       onClick={() => isMobile && setIsOpen(false)}
       className={
         isMobile
@@ -88,7 +89,7 @@ const Navbar = () => {
     >
       {link.name}
       {!isMobile && (
-        <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-indigo-500 transition-transform duration-200 ease-out group-hover:scale-x-100" />
+        <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-(--accent-500) transition-transform duration-200 ease-out group-hover:scale-x-100" />
       )}
     </Link>
   );
@@ -116,22 +117,27 @@ const Navbar = () => {
             duration={500}
             className="group flex cursor-pointer items-center gap-2.5 focus-visible:outline-none"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-600 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+            <div
+              style={{ boxShadow: "0 10px 25px -5px var(--accent-ring)" }}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-(--accent-600) text-sm font-semibold text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95"
+            >
               {firstInitial}
             </div>
-            <span className="truncate text-base font-semibold tracking-tight text-white transition-colors duration-200 group-hover:text-indigo-400">
+            <span className="truncate text-base font-semibold tracking-tight text-white transition-colors duration-200 group-hover:text-(--accent-400)">
               {firstName}
             </span>
           </Link>
         </div>
 
-        {/* Right Links (Desktop) */}
-        <div className="hidden items-center justify-end gap-6 md:flex md:w-1/3 lg:gap-8">
+        {/* Right Links + Color Picker (Desktop) */}
+        <div className="hidden items-center justify-end gap-5 md:flex md:w-1/3 lg:gap-7">
           {rightLinks.map((link) => renderLink(link))}
+          <ThemeColorPicker />
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <div className="flex items-center justify-end md:hidden">
+        {/* Mobile Color Picker + Hamburger Button */}
+        <div className="flex items-center justify-end gap-2 md:hidden">
+          <ThemeColorPicker />
           <motion.button
             ref={btnRef}
             type="button"
@@ -139,7 +145,7 @@ const Navbar = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={isOpen}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 text-slate-200 transition-colors hover:border-indigo-500/40 hover:text-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:outline-none"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 text-slate-200 transition-colors hover:border-(--accent-500)/40 hover:text-(--accent-400) focus-visible:ring-2 focus-visible:ring-(--accent-ring) focus-visible:outline-none"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span

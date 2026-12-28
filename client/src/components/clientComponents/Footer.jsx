@@ -104,8 +104,7 @@ const Footer = () => {
             </Link>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-              {userData?.intro ||
-                "Building clean, reliable full-stack products — from first line of code to production."}
+              {userData?.intro || "Building clean, reliable full-stack products — from first line of code to production."}
             </p>
           </div>
 

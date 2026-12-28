@@ -20,7 +20,7 @@ const useFetchServices = () => {
             if (response?.data?.success) {
                 //dispatch(setSkills(response?.data?.skills));
                 dispatch(setServices(response.data.services));
-                console.log(response?.data?.services);
+                //console.log(response?.data?.services);
             }
         } catch (error) {
             console.log(error, "error in useFetchServices");

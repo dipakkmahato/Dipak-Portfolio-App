@@ -100,7 +100,7 @@ const EducationSection = () => {
               >
                 {/* Left (Desktop): school + dates */}
                 <div className="hidden pt-1 md:block md:text-right">
-                  <h3 className="`break-words` text-lg font-semibold text-white md:text-xl">
+                  <h3 className="`wrap-break-word` text-lg font-semibold text-white md:text-xl">
                     {edu?.school}
                   </h3>
                   {(startLabel || edu?.endDate) && (
@@ -147,7 +147,7 @@ const EducationSection = () => {
                   <div className="rounded-2xl border border-slate-800/90 bg-slate-900/80 p-5 shadow-lg shadow-black/25 backdrop-blur-md transition-colors hover:border-slate-700">
                     {/* Mobile school & dates */}
                     <div className="mb-3 border-b border-slate-800/80 pb-3 md:hidden">
-                      <h3 className="`break-words` text-base font-semibold text-white">
+                      <h3 className="`wrap-break-word` text-base font-semibold text-white">
                         {edu?.school}
                       </h3>
                       {(startLabel || edu?.endDate) && (
@@ -173,7 +173,7 @@ const EducationSection = () => {
                         className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400"
                         aria-hidden="true"
                       />
-                      <span className="min-w-0 `break-words`">{edu?.degree}</span>
+                      <span className="min-w-0 `wrap-break-word`">{edu?.degree}</span>
                     </div>
                   </div>
                 </div>

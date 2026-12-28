@@ -244,7 +244,7 @@ const Experience = () => {
                   name="startDate"
                   value={formData.startDate}
                   onChange={handleChange}
-                  className={`${inputClass} [color-scheme:dark]`}
+                  className={`${inputClass} scheme-dark`}
                 />
               </div>
             </div>
@@ -268,7 +268,7 @@ const Experience = () => {
                   name="endDate"
                   value={formData.endDate}
                   onChange={handleChange}
-                  className={`${inputClass} [color-scheme:dark]`}
+                  className={`${inputClass} scheme-dark`}
                 />
               </div>
             </div>

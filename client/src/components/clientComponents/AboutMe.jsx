@@ -66,7 +66,7 @@ const AboutMe = () => {
         <div className="mx-auto max-w-6xl animate-pulse px-4 sm:px-6 lg:px-8">
           <div className="mb-12 h-6 w-36 rounded-full bg-slate-900" />
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className=" `h-[28rem]` rounded-2xl border border-slate-800/80 bg-slate-900/70 lg:col-span-5" />
+            <div className="h-112 rounded-2xl border border-slate-800/80 bg-slate-900/70 lg:col-span-5" />
             <div className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-900/70 p-6 lg:col-span-7">
               <div className="h-7 w-2/3 rounded bg-slate-800" />
               <div className="h-4 w-full rounded bg-slate-800" />
@@ -97,7 +97,7 @@ const AboutMe = () => {
   } = userData;
 
   const whatsappLink = buildWhatsAppLink(
-    whatsappNumber || WhatsappNumber || phone
+    whatsappNumber || WhatsappNumber || phone,
   );
   const socialLinks = getSocialLinks(userData).filter((s) => s.href);
   const locationText = [
@@ -123,7 +123,7 @@ const AboutMe = () => {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.35 }}
           className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         >
@@ -163,18 +163,19 @@ const AboutMe = () => {
           <motion.aside
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.4 }}
             className="min-w-0 lg:col-span-5"
           >
             <div className="overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/80 shadow-xl shadow-black/30 backdrop-blur-md">
-              <div className="relative `aspect-[4/5]` w-full overflow-hidden bg-slate-950">
+              <div className="relative aspect-4/5 w-full overflow-hidden bg-slate-950">
                 {profilePic ? (
                   <img
                     src={profilePic}
                     alt={name || "Profile picture"}
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-slate-500">
@@ -184,13 +185,13 @@ const AboutMe = () => {
                 )}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 `bg-gradient-to-t` from-slate-900 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-slate-900 to-transparent"
                 />
               </div>
 
               <div className="space-y-5 p-5 sm:p-6">
                 <div>
-                  <h3 className=" `break-words` text-xl font-bold tracking-tight text-white">
+                  <h3 className="wrap-break-word text-xl font-bold tracking-tight text-white">
                     {name}
                   </h3>
                   {title && (
@@ -208,7 +209,7 @@ const AboutMe = () => {
                         className="mt-1 h-3.5 w-3.5 shrink-0 text-indigo-400"
                         aria-hidden="true"
                       />
-                      <span className=" `break-words` text-slate-400">
+                      <span className="wrap-break-word text-slate-400">
                         {locationText}
                       </span>
                     </div>
@@ -217,7 +218,7 @@ const AboutMe = () => {
                   {email && (
                     <a
                       href={`mailto:${email}`}
-                      className="group flex items-center gap-3 rounded-lg p-1 -mx-1 transition-colors hover:bg-slate-800/60 hover:text-indigo-300"
+                      className="group -mx-1 flex items-center gap-3 rounded-lg p-1 transition-colors hover:bg-slate-800/60 hover:text-indigo-300"
                     >
                       <FaEnvelope
                         className="h-3.5 w-3.5 shrink-0 text-indigo-400"
@@ -234,7 +235,7 @@ const AboutMe = () => {
                   {phone && (
                     <a
                       href={`tel:${phone}`}
-                      className="flex items-center gap-3 rounded-lg p-1 -mx-1 transition-colors hover:bg-slate-800/60 hover:text-indigo-300"
+                      className="-mx-1 flex items-center gap-3 rounded-lg p-1 transition-colors hover:bg-slate-800/60 hover:text-indigo-300"
                     >
                       <FaPhoneAlt
                         className="h-3.5 w-3.5 shrink-0 text-indigo-400"
@@ -249,7 +250,7 @@ const AboutMe = () => {
                       href={whatsappLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-lg p-1 -mx-1 transition-colors hover:bg-emerald-500/10 hover:text-emerald-300"
+                      className="-mx-1 flex items-center gap-3 rounded-lg p-1 transition-colors hover:bg-emerald-500/10 hover:text-emerald-300"
                     >
                       <FaWhatsapp
                         className="h-4 w-4 shrink-0 text-emerald-400"
@@ -286,13 +287,13 @@ const AboutMe = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.4, delay: 0.08 }}
             className="min-w-0 lg:col-span-7"
           >
             <div className="rounded-2xl border border-slate-800/90 bg-slate-900/80 p-6 shadow-xl shadow-black/30 backdrop-blur-md sm:p-8">
               {intro && (
-                <h2 className=" `break-words` text-xl font-semibold leading-snug text-white sm:text-2xl md:text-3xl">
+                <h2 className="wrap-break-word text-xl font-semibold leading-snug text-white sm:text-2xl md:text-3xl">
                   {intro}
                 </h2>
               )}
@@ -303,7 +304,7 @@ const AboutMe = () => {
                     intro ? "mt-6 border-t border-slate-800/80 pt-6" : ""
                   }`}
                 >
-                  <p className="whitespace-pre-line `break-words` text-sm leading-relaxed text-slate-300 sm:text-base md:leading-7">
+                  <p className="whitespace-pre-line wrap-break-word text-sm leading-relaxed text-slate-300 sm:text-base md:leading-7">
                     {description}
                   </p>
                 </div>

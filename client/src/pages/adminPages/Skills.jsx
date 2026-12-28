@@ -332,7 +332,7 @@
 //                     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
 //                       <div
 //                         style={{ width: `${level}%` }}
-//                         className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300"
+//                         className="h-full rounded-full bg-linear-to-r from-indigo-500 to-sky-400 transition-all duration-300"
 //                       />
 //                     </div>
 //                   </div>
@@ -789,7 +789,7 @@ const Skills = () => {
 
                       <div
                         style={{ width: `${level}%` }}
-                        className="h-full rounded-lg `bg-gradient-to-r` from-indigo-500 to-sky-400 transition-all duration-300"
+                        className="h-full rounded-lg `bg-linear-to-r` from-indigo-500 to-sky-400 transition-all duration-300"
                       />
 
                     </div>

@@ -434,7 +434,7 @@ const Service = () => {
                   <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                     <div className="min-w-0 space-y-2">
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="min-w-0 break-words text-base font-semibold text-white">
+                        <h4 className="min-w-0 wrap-break-word text-base font-semibold text-white">
                           {service?.title}
                         </h4>
                         {service?.price !== undefined &&
@@ -455,7 +455,7 @@ const Service = () => {
                         </span>
                       )}
 
-                      <p className="line-clamp-3 break-words text-sm leading-relaxed text-slate-400">
+                      <p className="line-clamp-3 wrap-break-word text-sm leading-relaxed text-slate-400">
                         {service?.description}
                       </p>
                     </div>

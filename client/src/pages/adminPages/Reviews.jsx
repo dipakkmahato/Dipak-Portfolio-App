@@ -351,7 +351,7 @@ const Reviews = () => {
                       </button>
                     </div>
 
-                    <p className=" `break-words` text-sm leading-relaxed text-slate-300">
+                    <p className=" `wrap-break-word` text-sm leading-relaxed text-slate-300">
                       &ldquo;{review?.content}&rdquo;
                     </p>
                   </div>

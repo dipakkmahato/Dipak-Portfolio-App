@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "motion/react";
@@ -82,7 +83,7 @@ function ProjectImage({ src, alt, className }) {
   return (
     <img
       src={src}
-      alt={alt}
+      alt={alt || "Project thumbnail"}
       loading="lazy"
       decoding="async"
       onError={() => setErrored(true)}
@@ -116,7 +117,7 @@ function ProjectCard({ project, onOpen, index }) {
     <motion.article
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.06, 0.25) }}
       onClick={() => onOpen(project)}
       role="button"
@@ -134,7 +135,7 @@ function ProjectCard({ project, onOpen, index }) {
           alt={project?.title || "Project thumbnail"}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 `bg-gradient-to-t` from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">
@@ -142,7 +143,7 @@ function ProjectCard({ project, onOpen, index }) {
           <h3 className="truncate text-lg font-semibold tracking-tight text-white">
             {project?.title}
           </h3>
-          <p className="mt-2 line-clamp-2 `break-words` text-sm leading-relaxed text-slate-400">
+          <p className="mt-2 line-clamp-2 wrap-break-word text-sm leading-relaxed text-slate-400">
             {project?.description}
           </p>
 
@@ -207,21 +208,28 @@ function ProjectModal({ project, onClose }) {
   const tags = useMemo(() => extractTags(project), [project]);
 
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 `z-[100]` flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-999 flex items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm" />
+      <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 14 }}
@@ -229,7 +237,7 @@ function ProjectModal({ project, onClose }) {
         exit={{ opacity: 0, scale: 0.96, y: 14 }}
         transition={{ duration: 0.22, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-900 text-slate-100 shadow-2xl shadow-black/60"
+        className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-900 text-slate-100 shadow-2xl shadow-black/60"
       >
         <div className="relative border-b border-slate-800/90 bg-slate-950">
           <ProjectImage
@@ -239,16 +247,22 @@ function ProjectModal({ project, onClose }) {
           />
           <button
             type="button"
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close modal"
-            className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/85 text-slate-200 shadow-lg backdrop-blur-sm transition-colors hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
+            className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/90 text-slate-100 shadow-lg backdrop-blur-sm transition-colors hover:border-indigo-500/50 hover:bg-indigo-600 hover:text-white"
           >
             <FiX className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="p-6 sm:p-8">
-          <h2 className="`break-words` text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2
+            id="project-modal-title"
+            className="wrap-break-word text-2xl font-bold tracking-tight text-white sm:text-3xl"
+          >
             {project?.title}
           </h2>
 
@@ -265,7 +279,7 @@ function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          <p className="mt-5 whitespace-pre-line `break-words` text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-5 whitespace-pre-line wrap-break-word text-sm leading-relaxed text-slate-300 sm:text-base">
             {project?.description}
           </p>
 
@@ -295,32 +309,35 @@ function ProjectModal({ project, onClose }) {
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
 export default function ProjectsSection() {
-  const { projects } = useSelector((state) => state.user);
+  const { projects } = useSelector((state) => state.user || {});
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const featured = useMemo(() => (projects || []).slice(0, 3), [projects]);
+  const projectList = Array.isArray(projects) ? projects : [];
+  const featured = useMemo(() => projectList.slice(0, 3), [projectList]);
 
-  // Lock body scroll while the modal is open
   useEffect(() => {
-    document.body.style.overflow = selectedProject ? "hidden" : "";
+    const prevOverflow = document.body.style.overflow;
+    if (selectedProject) {
+      document.body.style.overflow = "hidden";
+    }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
     };
   }, [selectedProject]);
 
-  if (!projects || projects.length === 0) return null;
+  if (projectList.length === 0) return null;
 
   return (
     <section
       id="projects"
       className="relative w-full overflow-hidden bg-slate-950 py-20 text-slate-100 sm:py-28"
     >
-      {/* Subtle Indigo Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/10 blur-3xl"
@@ -356,7 +373,7 @@ export default function ProjectsSection() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((project, index) => (
             <ProjectCard
-              key={project._id || project.title}
+              key={project?._id || project?.title || index}
               project={project}
               index={index}
               onOpen={setSelectedProject}

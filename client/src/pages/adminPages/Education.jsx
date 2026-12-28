@@ -243,7 +243,7 @@ const Education = () => {
                   name="startDate"
                   value={formData.startDate}
                   onChange={handleChange}
-                  className={`${inputClass} [color-scheme:dark]`}
+                  className={`${inputClass} scheme-dark`}
                 />
               </div>
             </div>
@@ -267,7 +267,7 @@ const Education = () => {
                   name="endDate"
                   value={formData.endDate}
                   onChange={handleChange}
-                  className={`${inputClass} [color-scheme:dark]`}
+                  className={`${inputClass} scheme-dark`}
                 />
               </div>
             </div>
@@ -314,7 +314,7 @@ const Education = () => {
                 >
                   <div className="flex min-w-0 items-start justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-2">
-                      <h4 className="break-words text-base font-semibold text-white sm:text-lg">
+                      <h4 className="wrap-break-word text-base font-semibold text-white sm:text-lg">
                         {education?.school}
                       </h4>
 
@@ -323,7 +323,7 @@ const Education = () => {
                           className="mt-0.5 h-3.5 w-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span className="min-w-0 break-words">
+                        <span className="min-w-0 wrap-break-word">
                           {education?.degree}
                         </span>
                       </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {  useState } from "react";
 import { useSelector } from "react-redux";
 import { motion } from "motion/react";
 import { FiCpu } from "react-icons/fi";
@@ -9,6 +9,7 @@ function SkillIcon({ skillImage, skillName }) {
   if (skillImage && !errored) {
     return (
       <img
+        key={skillImage}
         src={skillImage}
         alt={skillName || "Skill icon"}
         loading="lazy"
@@ -18,7 +19,6 @@ function SkillIcon({ skillImage, skillName }) {
       />
     );
   }
-
   return (
     <span className="text-sm font-semibold text-indigo-300">
       {skillName?.charAt(0)?.toUpperCase() || "?"}
@@ -33,7 +33,7 @@ function SkillCard({ skill, index }) {
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25) }}
       className="group flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-800/90 bg-slate-900/80 px-5 py-5 shadow-lg shadow-black/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:bg-slate-900 hover:shadow-xl hover:shadow-indigo-600/10"
     >
@@ -54,12 +54,12 @@ function SkillCard({ skill, index }) {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: `${level}%` }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.65, ease: "easeOut" }}
-            className="h-full rounded-full `bg-gradient-to-r` from-indigo-600 to-indigo-400"
+            className="h-full rounded-full bg-linear-to-r from-indigo-600 to-indigo-400"
           />
         </div>
-        <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-400">
           <span>Proficiency</span>
           <span className="font-semibold text-indigo-300">{level}%</span>
         </div>
@@ -69,7 +69,7 @@ function SkillCard({ skill, index }) {
 }
 
 export default function Skills() {
-  const { skills } = useSelector((state) => state.user);
+  const { skills } = useSelector((state) => state.user || {});
   const skillList = Array.isArray(skills) ? skills : [];
 
   if (skillList.length === 0) return null;

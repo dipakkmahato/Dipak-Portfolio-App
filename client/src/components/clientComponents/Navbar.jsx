@@ -5,23 +5,24 @@ import { motion, AnimatePresence } from "motion/react";
 import { FiMenu, FiX } from "react-icons/fi";
 
 const Navbar = () => {
-  const { userData } = useSelector((state) => state.user);
+  const { userData } = useSelector((state) => state.user || {});
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
   const btnRef = useRef(null);
 
   // Close mobile menu on scroll
   useEffect(() => {
+    if (!isOpen) return;
     const handleScroll = () => setIsOpen(false);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isOpen]);
 
   // Close mobile menu on outside click + Escape key
   useEffect(() => {
+    if (!isOpen) return;
     const handleClickOutside = (e) => {
       if (
-        isOpen &&
         menuRef.current &&
         !menuRef.current.contains(e.target) &&
         btnRef.current &&
@@ -43,9 +44,12 @@ const Navbar = () => {
 
   // Lock body scroll while mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    const prevOverflow = document.body.style.overflow;
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
     };
   }, [isOpen]);
 
@@ -166,7 +170,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.97 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="pointer-events-auto absolute `top-[76px]` right-4 left-4 mx-auto flex max-w-6xl flex-col items-center gap-1 rounded-2xl border border-slate-800/90 bg-slate-900/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl sm:right-6 sm:left-6 md:hidden"
+            className="pointer-events-auto absolute top-19 right-4 left-4 mx-auto flex max-w-6xl flex-col items-center gap-1 rounded-2xl border border-slate-800/90 bg-slate-900/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl sm:right-6 sm:left-6 md:hidden"
           >
             {[...leftLinks, ...rightLinks].map((link) => renderLink(link, true))}
           </motion.div>

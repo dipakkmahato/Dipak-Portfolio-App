@@ -6,7 +6,7 @@ import { FaStar, FaQuoteLeft } from "react-icons/fa";
 import { Link } from "react-scroll";
 
 const HeroSection = () => {
-  const { userData } = useSelector((state) => state.user);
+  const { userData } = useSelector((state) => state.user || {});
 
   const fullName = userData?.name || "Portfolio Owner";
   const firstName = fullName.split(" ")[0];
@@ -65,7 +65,7 @@ const HeroSection = () => {
         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.08]">
           I&apos;m <span className="text-indigo-400">{firstName}</span>,
           <br />
-          <span className=" `bg-gradient-to-r` from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent capitalize">
+          <span className="bg-linear-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent capitalize">
             {title.toLowerCase()}
           </span>
         </h1>
@@ -104,15 +104,17 @@ const HeroSection = () => {
           {/* Indigo Glow Backdrop */}
           <div
             aria-hidden="true"
-            className="absolute top-[8%] -z-10 `h-[300px] w-[300px]` rounded-full bg-indigo-600/25 blur-2xl `sm:h-[420px] sm:w-[420px]`"
+            className="pointer-events-none absolute top-[8%] -z-10 h-300px w-75 rounded-full bg-indigo-600/25 blur-2xl sm:h-105 sm:w-420px"
           />
 
           {/* Profile Avatar */}
-          <div className="relative z-10 aspect-square h-[260px] w-[260px] shrink-0 overflow-hidden rounded-full border-4 border-slate-800/90 bg-slate-900 shadow-2xl shadow-black/50 ring-4 ring-indigo-500/20 sm:h-[360px] sm:w-[360px] lg:h-[400px] lg:w-[400px]">
+          <div className="relative z-10 aspect-square h-65 w-65 shrink-0 overflow-hidden rounded-full border-4 border-slate-800/90 bg-slate-900 shadow-2xl shadow-black/50 ring-4 ring-indigo-500/20 sm:h-90 sm:w-90 lg:h-100 lg:w-100">
             {userData?.profilePic ? (
               <img
                 src={userData.profilePic}
                 alt={fullName}
+                loading="eager"
+                decoding="async"
                 className="h-full w-full object-cover object-top"
               />
             ) : (

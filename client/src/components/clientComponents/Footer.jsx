@@ -12,7 +12,7 @@ import {
 } from "react-icons/fi";
 
 const Footer = () => {
-  const { userData } = useSelector((state) => state.user);
+  const { userData } = useSelector((state) => state.user || {});
 
   const firstInitial = userData?.name
     ? userData.name.charAt(0).toUpperCase()
@@ -29,7 +29,6 @@ const Footer = () => {
     { name: "Projects", to: "projects" },
   ];
 
-  // Only render social icons that actually exist on the fetched user data.
   const socials = [
     {
       key: "github",
@@ -60,10 +59,13 @@ const Footer = () => {
       hoverClass:
         "hover:border-pink-500/60 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white",
     },
-  ].filter((s) => s.href);
+  ].filter((s) => Boolean(s.href));
 
   return (
-    <footer className="relative w-full overflow-hidden border-t border-slate-800/90 bg-slate-950 pt-16 pb-8 text-slate-400">
+    <footer
+      aria-label="Site Footer"
+      className="relative w-full overflow-hidden border-t border-slate-800/90 bg-slate-950 pt-16 pb-8 text-slate-400"
+    >
       {/* Subtle Indigo Glow */}
       <div
         aria-hidden="true"
@@ -74,7 +76,7 @@ const Footer = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="grid grid-cols-1 gap-8 pb-12 md:grid-cols-12"
         >
@@ -110,21 +112,24 @@ const Footer = () => {
           {/* Quick Links */}
           <div className="flex flex-col items-center rounded-2xl border border-slate-800/90 bg-slate-900/80 p-6 shadow-lg shadow-black/20 backdrop-blur-md md:col-span-4 md:items-start">
             <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-white uppercase">
-              <FiCompass className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+              <FiCompass
+                className="h-3.5 w-3.5 text-indigo-400"
+                aria-hidden="true"
+              />
               <span>Quick Links</span>
             </div>
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-center md:text-left">
               {quickLinks.map((link) => (
                 <Link
-                  key={link.to}
+                  key={`${link.to}-${link.name}`}
                   to={link.to}
                   smooth={true}
                   duration={500}
                   offset={-90}
                   spy={true}
                   activeClass="text-indigo-400 font-semibold"
-                  className="group relative cursor-pointer text-sm font-medium text-slate-400 transition-colors duration-200 hover:text-white"
+                  className="group relative cursor-pointer text-sm font-medium text-slate-400 transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:outline-none"
                 >
                   {link.name}
                   <span className="pointer-events-none absolute -bottom-0.5 left-0 h-[1.5px] w-0 bg-indigo-500 transition-all duration-300 group-hover:w-full" />
@@ -136,7 +141,10 @@ const Footer = () => {
           {/* Connect */}
           <div className="flex flex-col items-center rounded-2xl border border-slate-800/90 bg-slate-900/80 p-6 shadow-lg shadow-black/20 backdrop-blur-md md:col-span-3 md:items-start">
             <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-white uppercase">
-              <FiShare2 className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+              <FiShare2
+                className="h-3.5 w-3.5 text-indigo-400"
+                aria-hidden="true"
+              />
               <span>Connect</span>
             </div>
 

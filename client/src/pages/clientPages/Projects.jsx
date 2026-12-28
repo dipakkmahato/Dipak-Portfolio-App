@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "motion/react";
@@ -117,7 +118,7 @@ function ProjectCard({ project, index, onOpen }) {
     <motion.article
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25) }}
       onClick={() => onOpen(project)}
       role="button"
@@ -135,7 +136,7 @@ function ProjectCard({ project, index, onOpen }) {
           alt={project?.title}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 `bg-gradient-to-t` from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">
@@ -143,7 +144,7 @@ function ProjectCard({ project, index, onOpen }) {
           <h3 className="truncate text-lg font-semibold tracking-tight text-white">
             {project?.title}
           </h3>
-          <p className="mt-2 line-clamp-2 `break-words` text-sm leading-relaxed text-slate-400">
+          <p className="mt-2 line-clamp-2 wrap-break-word text-sm leading-relaxed text-slate-400">
             {project?.description}
           </p>
 
@@ -208,21 +209,28 @@ function ProjectModal({ project, onClose }) {
   const tags = useMemo(() => extractTags(project), [project]);
 
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 `z-[100]` flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-999 flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={project?.title || "Project details"}
     >
-      <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm" />
+      <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 14 }}
@@ -230,7 +238,7 @@ function ProjectModal({ project, onClose }) {
         exit={{ opacity: 0, scale: 0.96, y: 14 }}
         transition={{ duration: 0.22, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-900 text-slate-100 shadow-2xl shadow-black/60"
+        className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-900 text-slate-100 shadow-2xl shadow-black/60"
       >
         <div className="relative border-b border-slate-800/90 bg-slate-950">
           <ProjectImage
@@ -240,16 +248,19 @@ function ProjectModal({ project, onClose }) {
           />
           <button
             type="button"
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close modal"
-            className="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/85 text-slate-200 shadow-lg backdrop-blur-sm transition-colors hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
+            className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/90 text-slate-100 shadow-lg backdrop-blur-sm transition-colors hover:border-indigo-500/50 hover:bg-indigo-600 hover:text-white"
           >
             <FiX className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="p-6 sm:p-8">
-          <h2 className="`break-words` text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="wrap-break-word text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {project?.title}
           </h2>
 
@@ -266,7 +277,7 @@ function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          <p className="mt-5 whitespace-pre-line `break-words` text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-5 whitespace-pre-line wrap-break-word text-sm leading-relaxed text-slate-300 sm:text-base">
             {project?.description}
           </p>
 
@@ -296,7 +307,8 @@ function ProjectModal({ project, onClose }) {
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
@@ -305,9 +317,12 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
-    document.body.style.overflow = selectedProject ? "hidden" : "";
+    const prevOverflow = document.body.style.overflow;
+    if (selectedProject) {
+      document.body.style.overflow = "hidden";
+    }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
     };
   }, [selectedProject]);
 
@@ -316,7 +331,6 @@ export default function Projects() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-slate-950 px-4 pt-32 pb-24 text-slate-100 sm:px-6 lg:px-8">
-      {/* Subtle Indigo Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-indigo-600/10 blur-3xl"

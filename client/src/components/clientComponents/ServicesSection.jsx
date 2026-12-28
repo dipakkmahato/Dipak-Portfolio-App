@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -51,6 +52,10 @@ function formatDate(dateString) {
 function ImageWithFallback({ src, alt, className = "" }) {
   const [errored, setErrored] = useState(false);
 
+  useEffect(() => {
+    setErrored(false);
+  }, [src]);
+
   if (!src || errored) {
     return (
       <div
@@ -87,19 +92,21 @@ function ServiceModal({ service, onClose }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 `z-[100]` flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-999 flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="service-modal-title"
     >
       <div
-        className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"
+        className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
         onClick={onClose}
       />
 
@@ -109,24 +116,27 @@ function ServiceModal({ service, onClose }) {
         exit={{ opacity: 0, scale: 0.96, y: 14 }}
         transition={{ duration: 0.22, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-900 text-slate-100 shadow-2xl shadow-black/60"
+        className="relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-900 text-slate-100 shadow-2xl shadow-black/60"
       >
         <button
           type="button"
-          onClick={onClose}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClose();
+          }}
           aria-label="Close service details"
-          className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/85 text-slate-200 backdrop-blur-sm transition-all duration-200 hover:border-indigo-500/50 hover:bg-indigo-600 hover:text-white"
+          className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-700/80 bg-slate-950/90 text-slate-100 shadow-lg backdrop-blur-sm transition-all duration-200 hover:border-indigo-500/50 hover:bg-indigo-600 hover:text-white"
         >
           <FiX className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <div className="relative `aspect-[16/9]` w-full overflow-hidden bg-slate-950 `sm:aspect-[21/9]`">
+        <div className="relative aspect-VIDEO w-full overflow-hidden bg-slate-950 sm:aspect-21/9">
           <ImageWithFallback
             src={service?.serviceImage}
             alt={service?.title}
             className="h-full w-full object-cover object-center"
           />
-          <div className="pointer-events-none absolute inset-0 `bg-gradient-to-t` from-slate-900 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-transparent" />
         </div>
 
         <div className="relative -mt-6 px-6 pb-8 sm:px-8">
@@ -139,7 +149,7 @@ function ServiceModal({ service, onClose }) {
 
           <h2
             id="service-modal-title"
-            className="mb-4 `break-words` text-2xl font-bold leading-snug text-white sm:text-3xl"
+            className="mb-4 wrap-break-word text-2xl font-bold leading-snug text-white sm:text-3xl"
           >
             {service?.title}
           </h2>
@@ -153,7 +163,10 @@ function ServiceModal({ service, onClose }) {
             )}
             {service?.deliveryTime && (
               <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2 text-sm text-slate-200">
-                <FiClock className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+                <FiClock
+                  className="h-4 w-4 text-indigo-400"
+                  aria-hidden="true"
+                />
                 <span>{service.deliveryTime} delivery</span>
               </div>
             )}
@@ -169,7 +182,7 @@ function ServiceModal({ service, onClose }) {
           </div>
 
           {intro && (
-            <p className="mb-5 whitespace-pre-line `break-words` text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mb-5 whitespace-pre-line wrap-break-word text-sm leading-relaxed text-slate-300 sm:text-base">
               {intro}
             </p>
           )}
@@ -177,7 +190,10 @@ function ServiceModal({ service, onClose }) {
           {features.length > 0 && (
             <div className="mb-2 border-t border-slate-800/80 pt-5">
               <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-white uppercase">
-                <FiTag className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+                <FiTag
+                  className="h-3.5 w-3.5 text-indigo-400"
+                  aria-hidden="true"
+                />
                 What&rsquo;s included
               </h3>
               <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
@@ -187,7 +203,7 @@ function ServiceModal({ service, onClose }) {
                     className="flex items-start gap-2.5 text-sm text-slate-300"
                   >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
-                    <span className="`break-words`">{feature}</span>
+                    <span className="wrap-break-word">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -206,7 +222,8 @@ function ServiceModal({ service, onClose }) {
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
@@ -217,7 +234,7 @@ function ServiceCard({ service, isHighlighted, index, onOpen }) {
     <motion.article
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.06, 0.25) }}
       onClick={handleOpen}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && handleOpen()}
@@ -249,7 +266,7 @@ function ServiceCard({ service, isHighlighted, index, onOpen }) {
       />
 
       {/* Image */}
-      <div className="relative mx-6 mt-5 `aspect-[4/3]` overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950">
+      <div className="relative mx-6 mt-5 aspect-4/3 overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950">
         <ImageWithFallback
           src={service?.serviceImage}
           alt={service?.title}
@@ -260,13 +277,16 @@ function ServiceCard({ service, isHighlighted, index, onOpen }) {
       {/* Body */}
       <div className="flex flex-1 flex-col justify-between px-6 pt-4 pb-6">
         <div>
-          <p className="line-clamp-3 `break-words` text-sm leading-relaxed text-slate-400">
+          <p className="line-clamp-3 wrap-break-word text-sm leading-relaxed text-slate-400">
             {service?.description}
           </p>
 
           {service?.deliveryTime && (
             <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
-              <FiClock className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+              <FiClock
+                className="h-3.5 w-3.5 text-indigo-400"
+                aria-hidden="true"
+              />
               <span>{service.deliveryTime}</span>
             </div>
           )}
@@ -296,7 +316,7 @@ function ServiceCard({ service, isHighlighted, index, onOpen }) {
 }
 
 export default function ServicesSection({ limit = 3 }) {
-  const { services = [] } = useSelector((state) => state.user);
+  const { services = [] } = useSelector((state) => state.user || {});
   const [selectedService, setSelectedService] = useState(null);
 
   const serviceList = Array.isArray(services) ? services : [];
@@ -307,9 +327,12 @@ export default function ServicesSection({ limit = 3 }) {
   const closeModal = useCallback(() => setSelectedService(null), []);
 
   useEffect(() => {
-    document.body.style.overflow = selectedService ? "hidden" : "";
+    const prevOverflow = document.body.style.overflow;
+    if (selectedService) {
+      document.body.style.overflow = "hidden";
+    }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
     };
   }, [selectedService]);
 

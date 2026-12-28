@@ -72,7 +72,7 @@ const ExperienceSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.35 }}
           className="mb-14 text-center"
         >
@@ -105,7 +105,7 @@ const ExperienceSection = () => {
                 key={exp?._id ?? exp?.id ?? index}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: 0.35,
                   delay: Math.min(index * 0.06, 0.3),
@@ -114,7 +114,7 @@ const ExperienceSection = () => {
               >
                 {/* Left (Desktop): company + dates */}
                 <div className="hidden pt-1 md:block md:text-right">
-                  <h3 className="`break-words` text-lg font-semibold text-white md:text-xl">
+                  <h3 className="wrap-break-word text-lg font-semibold text-white md:text-xl">
                     {exp?.company}
                   </h3>
                   {durationText && (
@@ -156,7 +156,7 @@ const ExperienceSection = () => {
                   <div className="rounded-2xl border border-slate-800/90 bg-slate-900/80 p-5 shadow-lg shadow-black/25 backdrop-blur-md transition-colors hover:border-slate-700">
                     {/* Mobile company & duration */}
                     <div className="mb-3 border-b border-slate-800/80 pb-3 md:hidden">
-                      <h3 className="`break-words` text-base font-semibold text-white">
+                      <h3 className="wrap-break-word text-base font-semibold text-white">
                         {exp?.company}
                       </h3>
                       {durationText && (
@@ -178,12 +178,12 @@ const ExperienceSection = () => {
                           className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400"
                           aria-hidden="true"
                         />
-                        <span className="min-w-0 `break-words`">{roleTitle}</span>
+                        <span className="min-w-0 wrap-break-word">{roleTitle}</span>
                       </div>
                     )}
 
                     {exp?.description && (
-                      <p className="mt-3.5 whitespace-pre-line `break-words` text-sm leading-relaxed text-slate-300">
+                      <p className="mt-3.5 whitespace-pre-line wrap-break-word text-sm leading-relaxed text-slate-300">
                         {exp.description}
                       </p>
                     )}

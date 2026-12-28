@@ -22,7 +22,7 @@
 
 // const SectionDivider = () => (
 //   <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" aria-hidden="true">
-//     <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-800/90 to-transparent" />
+//     <div className="h-px w-full bg-linear-to-r from-transparent via-slate-800/90 to-transparent" />
 //   </div>
 // );
 
@@ -82,7 +82,7 @@
 //       <motion.div
 //         style={{ scaleX }}
 //         aria-hidden="true"
-//         className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-indigo-500 via-indigo-400 to-sky-400"
+//         className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-linear-to-r from-indigo-500 via-indigo-400 to-sky-400"
 //       />
 
 //       <Navbar />
@@ -154,7 +154,9 @@ import useFetchUserData from "../../../hooks/useFetchUserData";
 import Navbar from "../../components/clientComponents/Navbar";
 import HeroSection from "../../components/clientComponents/HeroSection";
 import ServicesSection from "../../components/clientComponents/ServicesSection";
+// cSpell:ignore Experiencesection
 import ExperienceSection from "../../components/clientComponents/Experiencesection";
+// cSpell:ignore Educationsection
 import EducationSection from "../../components/clientComponents/Educationsection";
 import AboutMe from "../../components/clientComponents/AboutMe";
 import ProjectsSection from "../../components/clientComponents/ProjectsSection";

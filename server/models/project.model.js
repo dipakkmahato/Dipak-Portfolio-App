@@ -22,7 +22,7 @@ const projectSchema = new mongoose.Schema(
      github: {
         type: String,
      },
-     lives: {
+     live: {
         type: String,
      },
     },

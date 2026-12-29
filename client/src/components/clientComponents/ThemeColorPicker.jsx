@@ -79,7 +79,7 @@ export default function ThemeColorPicker() {
         aria-label="Change theme colors"
         aria-expanded={open}
         title="Theme Colors"
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 text-slate-200 transition-colors hover:border-(--accent-500) hover:text-(--accent-400) focus-visible:ring-2 focus-visible:ring-(--accent-ring) focus-visible:outline-none"
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 text-slate-200 transition-colors hover:border-indigo-500 hover:text-indigo-400 focus-visible:ring-2 focus-visible:ring-(--accent-ring) focus-visible:outline-none"
       >
         <FiDroplet className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -142,7 +142,7 @@ export default function ThemeColorPicker() {
                       item.isLight ? "text-slate-900" : "text-white"
                     } ${
                       active
-                        ? "ring-2 ring-(--accent-400) ring-offset-2 ring-offset-slate-900"
+                        ? "ring-2 ring-indigo-400 ring-offset-2 ring-offset-slate-900"
                         : ""
                     }`}
                   >

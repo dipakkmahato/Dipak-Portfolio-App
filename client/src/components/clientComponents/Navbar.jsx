@@ -89,7 +89,7 @@ const Navbar = () => {
     >
       {link.name}
       {!isMobile && (
-        <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-(--accent-500) transition-transform duration-200 ease-out group-hover:scale-x-100" />
+        <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-indigo-500 transition-transform duration-200 ease-out group-hover:scale-x-100" />
       )}
     </Link>
   );
@@ -119,11 +119,11 @@ const Navbar = () => {
           >
             <div
               style={{ boxShadow: "0 10px 25px -5px var(--accent-ring)" }}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-(--accent-600) text-sm font-semibold text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-indigo-600 text-sm font-semibold text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95"
             >
               {firstInitial}
             </div>
-            <span className="truncate text-base font-semibold tracking-tight text-white transition-colors duration-200 group-hover:text-(--accent-400)">
+            <span className="truncate text-base font-semibold tracking-tight text-white transition-colors duration-200 group-hover:text-indigo-400">
               {firstName}
             </span>
           </Link>
@@ -145,7 +145,7 @@ const Navbar = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={isOpen}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 text-slate-200 transition-colors hover:border-(--accent-500)/40 hover:text-(--accent-400) focus-visible:ring-2 focus-visible:ring-(--accent-ring) focus-visible:outline-none"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 text-slate-200 transition-colors hover:border-(--accent-500)/40 hover:text-indigo-400 focus-visible:ring-2 focus-visible:ring-(--accent-ring) focus-visible:outline-none"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span

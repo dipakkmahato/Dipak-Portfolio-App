@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDispatch } from 'react-redux';
 import { setToken } from '../../redux/slices/userSlice';
 import { FiLayers, FiLogOut, FiShield } from 'react-icons/fi';

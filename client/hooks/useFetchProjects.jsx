@@ -3,7 +3,6 @@ import axios from "axios"
 import { useDispatch } from "react-redux"
 import { setProjects } from '../src/redux/slices/userSlice.js';
 const useFetchProjects = () => {
-     //const token = localStorage.getItem("token");
      const serverUrl = import.meta.env.VITE_SERVER_URL;
      const dispatch = useDispatch();
      const userId = import.meta.env.VITE_USER_ID;
@@ -11,11 +10,6 @@ const useFetchProjects = () => {
         try {
             const response = await axios.get(
                 `${serverUrl}/api/project/get-admin-projects/${userId}`,
-                // {
-                //     headers: {
-                //         Authorization: `Bearer ${token}`,
-                //     },
-                // },
             );
             if (response?.data?.success) {
                 //dispatch(setSkills(response?.data?.projects));
@@ -28,5 +22,4 @@ const useFetchProjects = () => {
      }, [serverUrl, dispatch]);
      return fetchProjects;
 };
-
 export default useFetchProjects;

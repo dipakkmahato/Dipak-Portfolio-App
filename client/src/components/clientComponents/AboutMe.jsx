@@ -20,34 +20,50 @@ const buildWhatsAppLink = (number) => {
   return digits ? `https://wa.me/${digits}` : null;
 };
 
+// Normalizes social URLs and avoids relative-path redirects to the site root.
+const normalizeUrl = (url) => {
+  if (!url) return null;
+  const trimmed = String(url).trim();
+  if (!trimmed) return null;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (
+    /^(www\.)?(github|linkedin|instagram|facebook|twitter|x|youtube)\./i.test(
+      trimmed,
+    )
+  ) {
+    return `https://${trimmed}`;
+  }
+  return null;
+};
+
 const getSocialLinks = (userData) => [
   {
-    href: userData?.github,
+    href: normalizeUrl(userData?.github),
     icon: FaGithub,
     label: "GitHub",
     hoverBg: "hover:bg-slate-800 hover:border-slate-600",
   },
   {
-    href: userData?.linkedin,
+    href: normalizeUrl(userData?.linkedin),
     icon: FaLinkedin,
     label: "LinkedIn",
     hoverBg: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
   },
   {
-    href: userData?.facebook,
+    href: normalizeUrl(userData?.facebook),
     icon: FaFacebook,
     label: "Facebook",
     hoverBg: "hover:bg-[#1877F2] hover:border-[#1877F2]",
   },
   {
-    href: userData?.instagram,
+    href: normalizeUrl(userData?.instagram),
     icon: FaInstagram,
     label: "Instagram",
     hoverBg:
       "hover:border-pink-500/60 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888]",
   },
   {
-    href: userData?.twitter,
+    href: normalizeUrl(userData?.twitter),
     icon: FaTwitter,
     label: "Twitter",
     hoverBg: "hover:bg-[#1DA1F2] hover:border-[#1DA1F2]",

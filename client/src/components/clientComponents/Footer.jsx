@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-scroll";
 import { useSelector } from "react-redux";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   FiGithub,
   FiLinkedin,
@@ -9,10 +10,22 @@ import {
   FiArrowUp,
   FiCompass,
   FiShare2,
+  FiFileText,
 } from "react-icons/fi";
+import { CvModal } from "./AboutMe";
+
+const PUBLIC_CV_PATH = "/cv-dipak singh.pdf";
+const DEFAULT_CV_FILE_NAME = "cv-dipak singh.pdf";
 
 const Footer = () => {
   const { userData } = useSelector((state) => state.user || {});
+  const [cvOpen, setCvOpen] = useState(false);
+  const [cvSession, setCvSession] = useState(0);
+
+  const openCvModal = () => {
+    setCvSession((n) => n + 1);
+    setCvOpen(true);
+  };
 
   const firstInitial = userData?.name
     ? userData.name.charAt(0).toUpperCase()
@@ -66,7 +79,6 @@ const Footer = () => {
       aria-label="Site Footer"
       className="relative w-full overflow-hidden border-t border-slate-800/90 bg-slate-950 pt-16 pb-8 text-slate-400"
     >
-      {/* Subtle Indigo Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full bg-indigo-600/10 blur-3xl"
@@ -104,7 +116,8 @@ const Footer = () => {
             </Link>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-              {userData?.intro || "Building clean, reliable full-stack products — from first line of code to production."}
+              {userData?.intro ||
+                "Building clean, reliable full-stack products — from first line of code to production."}
             </p>
           </div>
 
@@ -147,31 +160,35 @@ const Footer = () => {
               <span>Connect</span>
             </div>
 
-            {socials.length > 0 ? (
-              <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
-                {socials.map(({ key, href, icon: Icon, label, hoverClass }) => (
-                  <a
-                    key={key}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    title={label}
-                    className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-700/80 bg-slate-950/70 text-slate-300 transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-indigo-500/40 focus:outline-none ${hoverClass}`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <p className="text-center text-sm text-slate-500 md:text-left">
-                Reach out through the contact section above.
-              </p>
-            )}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
+              {socials.map(({ key, href, icon: Icon, label, hoverClass }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-700/80 bg-slate-950/70 text-slate-300 transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-indigo-500/40 focus:outline-none ${hoverClass}`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
+
+              <button
+                type="button"
+                onClick={openCvModal}
+                aria-label="View and download CV"
+                title="View / Download CV"
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 text-xs font-semibold text-indigo-200 transition-all hover:scale-105 hover:bg-indigo-600 hover:text-white focus:ring-2 focus:ring-indigo-500/40 focus:outline-none"
+              >
+                <FiFileText className="h-4 w-4" aria-hidden="true" />
+                <span>CV</span>
+              </button>
+            </div>
           </div>
         </motion.div>
 
-        {/* Bottom Bar */}
         <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-slate-800/90 pt-6 sm:flex-row">
           <p className="text-center text-xs text-slate-500 sm:text-left">
             © {year} {userData?.name || firstName}. All rights reserved.
@@ -189,6 +206,18 @@ const Footer = () => {
           </Link>
         </div>
       </div>
+
+      <AnimatePresence>
+        {cvOpen && (
+          <CvModal
+            key={`${PUBLIC_CV_PATH}-${cvSession}`}
+            open={cvOpen}
+            onClose={() => setCvOpen(false)}
+            cvSrc={PUBLIC_CV_PATH}
+            fileName={DEFAULT_CV_FILE_NAME}
+          />
+        )}
+      </AnimatePresence>
     </footer>
   );
 };
